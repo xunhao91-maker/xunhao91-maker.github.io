@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>欢迎光临</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #fbc2eb 100%);
+      color: #2d3748;
+      padding: 24px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 56px 48px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      animation: rise 0.8s ease-out;
+    }
+    .wave { font-size: 64px; display: inline-block; animation: wave 2s ease-in-out infinite; transform-origin: 70% 70%; }
+    h1 { font-size: 36px; margin: 16px 0 12px; letter-spacing: 2px; }
+    p { font-size: 17px; line-height: 1.8; color: #4a5568; }
+    .divider { width: 60px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #667eea, #f093fb); margin: 24px auto; }
+    .time { font-size: 14px; color: #718096; margin-top: 8px; }
+    footer { margin-top: 32px; font-size: 13px; color: #a0aec0; }
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10%, 30% { transform: rotate(14deg); }
+      20% { transform: rotate(-8deg); }
+      40% { transform: rotate(-4deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="wave">👋</div>
+    <h1>欢迎光临！</h1>
+    <p>你好，很高兴在这里遇见你。<br>这是我的个人小站，一切才刚刚开始。<br>更多内容正在路上，敬请期待 ✨</p>
+    <div class="divider"></div>
+    <p class="time" id="greeting"></p>
+    <footer>© <span id="year"></span> · 用心搭建</footer>
+  </main>
+  <script>
+    var h = new Date().getHours();
+    var g = h < 6 ? "夜深了，注意休息 🌙" : h < 12 ? "早上好，祝你今天愉快 ☀️" : h < 18 ? "下午好，来杯茶吧 🍵" : "晚上好，今天辛苦了 🌆";
+    document.getElementById("greeting").textContent = g;
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
